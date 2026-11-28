@@ -19,3 +19,9 @@ O fork HypeLobbiesHD registrou **7,2 → 8,9 FPS medianos** em um teste isolado 
 ## Diminuir a quantidade de objetos desenhados
 
 O VIctory-Hydra Stage 14 registrou **18,2 FPS de mediana** e **69,3 ms de P99** na RTX 3060 com Ryzen 5 5600X, 1080p, escala interna de 0,667 e geração de quadros desligada. Na etapa anterior, a mediana foi de 17,41 FPS e o P99 de 75,3 ms. O perfil reduz o nível de detalhe à distância e descarta objetos pequenos mais cedo. Avalie esse perfil em uma rota externa com curvas de câmera e confira se objetos ou veículos aparecem abruptamente. [Medições do Stage 14](https://github.com/ToLIManl/VIctory-Hydra/blob/3d1eb9b1b2ba93cc8e860b35f7bc9fe5454d28ee/README.md) · [Configuração do benchmark](https://github.com/ToLIManl/VIctory-Hydra/blob/3d1eb9b1b2ba93cc8e860b35f7bc9fe5454d28ee/tools/bench-gta6.ps1#L998)
+
+## AconteseNvidia v0.2.4
+
+O launcher da AconteseNvidia ativa três otimizações que movem o reset e a reciclagem de listas para fora da thread de envio. O log local confirmou a ativação das três. O primeiro teste em Series S usou uma cópia do save e pediu o ray tracing experimental com `VICTORY_BVH_BUILDER=1`. A sessão chegou ao menu e depois encerrou no carregamento com a exceção `0xc0000005`. O construtor de ray tracing ainda não tinha registrado sucesso, e o carregamento do DLSS também não foi confirmado nessa rodada.
+
+A instalação de teste passou a apontar para os arquivos oficiais do Streamline cujo Authenticode foi validado. Para comparar, altere só `VICTORY_BVH_BUILDER` entre `0` e `1`, mantendo Series S, modo de DLSS, cache e geração de quadros fixos. O log precisa confirmar `the ray-tracing structure builder runs` para contar o teste como ray tracing ativo. [Release](https://github.com/Rafa23xz/AconteseNvidia/releases/tag/v0.2.4) · [Configuração do launcher](https://github.com/Rafa23xz/AconteseNvidia/blob/v0.2.4/apps/acontese/src/launch.rs)
