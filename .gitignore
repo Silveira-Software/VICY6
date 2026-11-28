@@ -4,8 +4,14 @@
 /capturas/
 /cache/
 /caches/
+/cache-*/
+/backups/
+/Backups-VICY6/
 /saves/
 /target/
+known-shaders.bin
+known-pipelines.bin
+host-pipelines*.bin
 *.local.*
 *.log
 *.dmp
