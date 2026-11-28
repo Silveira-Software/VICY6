@@ -32,6 +32,10 @@ Foram preparados mais 298 pipelines após a segunda execução. A terceira abriu
 
 Uma quarta rodada solicitou saída de 1280 × 720. O log confirmou DLSS Quality de 853 × 480 para 1280 × 720 e FSR 3 ativo. A entrada do 3D registrou **1,2–9,0 FPS** com pelo menos mil desenhos por quadro e zero ou um pipeline em compilação. A sessão encerrou durante a transição. O melhor trecho registrado continua sendo a rodada em 1080p com cache preparado. A taxa de apresentação foi estimada pelo runtime. O teste externo com PresentMon encontrou acesso negado ao tentar iniciar a coleta ETW.
 
+## KLBF Lab v26.11.6
+
+O [teste local do KLBF](testes/2026-11-28-klbf-rtx-3060.md) usou a release fixada em `75022ba`, com cache e dados isolados, DLSS Super Resolution solicitado e geração de quadros desligada. O Streamline reconheceu suporte na RTX 3060, mas o processo encerrou antes do 3D. A leitura independente dos arquivos RPF falhou com `0x800701B1`, acompanhada de eventos Disk 51 do Windows. **Não houve benchmark válido nem ganho de FPS demonstrado.** O reconhecimento inicial do recurso não confirma processamento de quadros por DLSS, e a falha de armazenamento impede atribuir o crash ao upscaler. [Dados e hashes](testes/dados/2026-11-28-klbf-rtx-3060.json)
+
 ## AconteseNvidia v0.2.4
 
 O launcher da AconteseNvidia ativa três otimizações que movem o reset e a reciclagem de listas para fora da thread de envio. O log local confirmou a ativação das três. O primeiro teste em Series S usou uma cópia do save e pediu o ray tracing experimental com `VICTORY_BVH_BUILDER=1`. A sessão chegou ao menu e depois encerrou no carregamento com a exceção `0xc0000005`. O construtor de ray tracing ainda não tinha registrado sucesso, e o carregamento do DLSS também não foi confirmado nessa rodada.

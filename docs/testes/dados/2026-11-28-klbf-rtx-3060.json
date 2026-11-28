@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "data": "2026-11-28",
+  "fuso_horario": "America/Sao_Paulo",
+  "estado": "bloqueado_por_leitura_dos_arquivos_do_jogo",
+  "runtime": {
+    "repositorio": "https://github.com/PastiiJay/klbf-lab",
+    "tag": "v26.11.6",
+    "commit": "75022ba0ba6bacafac9bdd28755f10338caf5938",
+    "release_publicada_utc": "2026-11-28T16:19:38Z",
+    "zip": {
+      "arquivo": "KLBF-Lab.zip",
+      "bytes": 7281278,
+      "sha256": "4ed4327c4a14912dfd4a1667c8885f8ca919aa1ddd2580cd809738a174f7d19a"
+    },
+    "arquivos_manifesto_verificados": [
+      {
+        "arquivo": "KLBF Lab.cmd",
+        "sha256": "43744a600cc0f0578f9a2c1991feee138dc645cdc872cc75a949f12b637c2d6d"
+      },
+      {
+        "arquivo": "KLBF Lab.exe",
+        "sha256": "22b68907057f706ae78b2076112ad278d0c9ff484c1bc3c951e8dbac0b19d0ca"
+      },
+      {
+        "arquivo": "klbf-lab.ico",
+        "sha256": "c32233c6409cac22ed00b0f2569fd146282ae7f9aa36824f9e5b84d816a19e17"
+      },
+      {
+        "arquivo": "launcher-menu.ps1",
+        "sha256": "e44924a770771b0a2bcebf235126503af27cd087eaf6a1696c2757f6980caf84"
+      },
+      {
+        "arquivo": "LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      {
+        "arquivo": "play.ps1",
+        "sha256": "d05a740c847d4689e38cf9a9deb106881fc2d948c4b16a81771eb08c1b0f49c0"
+      },
+      {
+        "arquivo": "README.txt",
+        "sha256": "7ab3d630acd65a052feb6c51634c53ffa3de0bfff51f9164aaf928c8b6d644c3"
+      },
+      {
+        "arquivo": "VERSION",
+        "sha256": "0a52ab03956732fa3047a42aa24c1df9772cc903b637285feba5a842bcba078c"
+      },
+      {
+        "arquivo": "victory.exe",
+        "sha256": "c5e76e58527bf2eeef496be3d7ba285003a810e466e4419f3c38f2e7685bf7c8"
+      }
+    ],
+    "streamline_versao": "2.14.16",
+    "streamline_zip_sha256": "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b",
+    "streamline_dlls_assinatura_authenticode_valida_nvidia": 8,
+    "dependencias_locais": [
+      {
+        "arquivo": "D3D12/D3D12Core.dll",
+        "sha256": "70a6d47d335b4a15180544c01a35b84474522a369dc582d85fe057313a3aeaa0"
+      },
+      {
+        "arquivo": "D3D12/d3d12SDKLayers.dll",
+        "sha256": "3140822f550003d322b0a0681e0c40af7364c561296a1d7eeb96b3258c9cd32d"
+      },
+      {
+        "arquivo": "ffx/amd_fidelityfx_framegeneration_dx12.dll",
+        "sha256": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6"
+      },
+      {
+        "arquivo": "ffx/amd_fidelityfx_loader_dx12.dll",
+        "sha256": "e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb"
+      },
+      {
+        "arquivo": "ffx/amd_fidelityfx_upscaler_dx12.dll",
+        "sha256": "aad4fccccb29084a655f9a4f9f613bd22c8c03fb4a0f8840148cc6543b4ccace"
+      },
+      {
+        "arquivo": "streamline/nvngx_dlss.dll",
+        "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+      },
+      {
+        "arquivo": "streamline/nvngx_dlssg.dll",
+        "sha256": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+      },
+      {
+        "arquivo": "streamline/sl.common.dll",
+        "sha256": "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75"
+      },
+      {
+        "arquivo": "streamline/sl.dlss.dll",
+        "sha256": "18871eea87c90345da97d8109faa81ea7d5840e8d99b51b55b0e46cfa177f84e"
+      },
+      {
+        "arquivo": "streamline/sl.dlss_g.dll",
+        "sha256": "3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f"
+      },
+      {
+        "arquivo": "streamline/sl.interposer.dll",
+        "sha256": "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf"
+      },
+      {
+        "arquivo": "streamline/sl.pcl.dll",
+        "sha256": "5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770"
+      },
+      {
+        "arquivo": "streamline/sl.reflex.dll",
+        "sha256": "443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122"
+      }
+    ]
+  },
+  "maquina": {
+    "cpu": "AMD Ryzen 5 5500",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gb": 12,
+    "ram_gb": 32,
+    "windows_build": 26300,
+    "driver_reportado_pelo_streamline": "621.40.0"
+  },
+  "configuracao": {
+    "perfil": "Xbox Series S",
+    "saida_solicitada_e_confirmada": [
+      1920,
+      1080
+    ],
+    "dlss_sr_solicitado": true,
+    "dlss_processamento_de_quadros_confirmado": false,
+    "nvidia_frame_generation_solicitado": 0,
+    "amd_frame_generation_solicitado": false,
+    "construtor_rt_experimental_solicitado": false,
+    "VICTORY_THIN": "0",
+    "VICTORY_PIPELINE_WORKERS": "2",
+    "cache_isolado": true,
+    "dados_isolados": true,
+    "arquivos_de_origem_copiados_e_conferidos_por_hash": 11,
+    "arquivos_diagnostico_criados_pelo_teste": 2,
+    "perfil_principal": "Hydra 85e7e07 preservado"
+  },
+  "tentativas": [
+    {
+      "etapa": "preparacao_1",
+      "resultado": "erro_modulo_powershell",
+      "comando_indisponivel": "Get-FileHash",
+      "ajuste_local": "importacao explicita do modulo nativo Microsoft.PowerShell.Utility"
+    },
+    {
+      "etapa": "preparacao_2",
+      "resultado": "zero_shaders",
+      "shaders_cache_reportados": 0,
+      "marcador_de_preparacao_invalidado": true,
+      "cache_preparado_validado": false
+    },
+    {
+      "etapa": "inicializacao_1",
+      "inicio_log_local": "2026-11-28T20:36:56-03:00",
+      "dlss_suporte_detectado_utc": "2026-11-28T23:37:00.581262Z",
+      "dlss_suporte_detectado": true,
+      "streamline_carregado_dlss": true,
+      "streamline_frame_generation": 0,
+      "resultado": "crash_antes_de_amostras_3d_validas",
+      "excecao": "0xc0000005",
+      "offset_title_dll": "0x2237320",
+      "endereco_lido": "0x0",
+      "causa_do_crash": "indeterminada"
+    }
+  ],
+  "armazenamento": {
+    "volume_do_jogo_informado_pelo_usuario": "E:",
+    "leitura_inicial_game_scarlett_master_exe": "sucesso",
+    "leitura_shaders_rpf": "falha",
+    "leitura_data_rpf": "falha",
+    "enumeracao_pack": "falha",
+    "hresult": "0x800701B1",
+    "win32_error": 433,
+    "win32_nome": "ERROR_NO_SUCH_DEVICE",
+    "eventos_windows": {
+      "origem": "Disk",
+      "id": 51,
+      "dispositivo": "\\Device\\Harddisk0\\DR0",
+      "amostra_mais_recente_observada": "2026-11-28T20:42:43.0529113-03:00"
+    },
+    "disco_0_inventario_legado": {
+      "modelo": "SAMSUNG MZ7LM960HCHP-0E003",
+      "media_loaded": false
+    },
+    "indices_retornados_por_get_disk": [
+      1,
+      2
+    ],
+    "associacao_volume_e_ao_disco_0_confirmada": false,
+    "componente_responsavel_identificado": false,
+    "causalidade_com_crash_confirmada": false,
+    "causalidade_com_fps_de_sessoes_anteriores_confirmada": false
+  },
+  "metricas": {
+    "amostras_validas_gameplay": 0,
+    "bench_result": 0,
+    "fps_medio": null,
+    "fps_mediano": null,
+    "quadros_dlss_processados": null,
+    "motivo": "nao medido; inicializacao interrompida e arquivos essenciais ilegíveis"
+  },
+  "fontes_locais": [
+    {
+      "arquivo": "crashes.log",
+      "bytes": 1110,
+      "sha256": "764b645bd92ef0434a8992476084582b1320ea3144093206b80ce269c74ff877"
+    },
+    {
+      "arquivo": "preparacao-2-err.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": "preparacao-2-out.txt",
+      "bytes": 139,
+      "sha256": "4db3890a9f798ffd4aa3e688381b52aaf18b35da718790d28601a7caf1858b8b"
+    },
+    {
+      "arquivo": "preparacao-err.txt",
+      "bytes": 482,
+      "sha256": "3221e9172ebc7ad53e32a62b070dbd51163dfc0fae42710b079d118b64ecb4de"
+    },
+    {
+      "arquivo": "preparacao-out.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": "run-2026-11-28_20-36-56.log",
+      "bytes": 14060,
+      "sha256": "7ba59bf3fb8c30fb190d9161aa1ea3763fc0744104796f110c6b2396ff046895"
+    }
+  ],
+  "retomada": {
+    "checagem_de_leitura_antes_de_iniciar": true,
+    "limite_checagem": "leitura inicial; nao verifica integridade completa",
+    "requer": "restabelecer leitura dos arquivos essenciais e preparar shaders de fato"
+  },
+  "privacidade": "Somente campos selecionados e hashes. Sem logs brutos, dumps, identificadores de conta ou caminhos pessoais.",
+  "fontes_publicas": [
+    "https://github.com/PastiiJay/klbf-lab/releases/tag/v26.11.6",
+    "https://github.com/PastiiJay/klbf-lab/blob/v26.11.6/CHANGELOG.md",
+    "https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-server/backup-and-storage/event-id-51-information"
+  ]
+}

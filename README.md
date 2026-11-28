@@ -19,6 +19,8 @@ Os números acima são médias de janelas de log, filtradas por pelo menos 500 d
 
 Na [comparação posterior com o Hydra](docs/testes/2026-11-28-hydra-cpu.md), seis rodadas mediram 3.075 intervalos de quadro. O perfil sem THIN e com buffers a partir de 64 KiB registrou **14,2–16,4 FPS renderizados de mediana e 10,65–10,89 de média**, sem geração de quadros. O controle com THIN também chegou a 14,19 de mediana após aquecimento: a diferença não comprova um ganho isolado e fixo de THIN. As transições ainda apresentam quedas fortes. [Dados das seis rodadas](docs/testes/dados/2026-11-28-hydra-cpu.json)
 
+O [teste isolado do KLBF Lab v26.11.6](docs/testes/2026-11-28-klbf-rtx-3060.md) reconheceu suporte a DLSS Super Resolution na RTX 3060, mas encerrou antes do 3D. A leitura dos arquivos do jogo falhou também fora do runtime, com erro de dispositivo inexistente e eventos de disco no Windows. **Não há FPS válido do KLBF**; o teste depende de recuperar o acesso aos arquivos.
+
 ## Primeiro marco
 
 Em 28 de novembro de 2026, confirmamos a renderização do cenário e dos personagens em 3D durante o prólogo. O jogador chegou ao primeiro trecho interativo e confirmou que conseguiu movimentar o personagem. É um resultado inicial em uma máquina. As transições entre cenas ainda apresentam picos de tempo de quadro e o desempenho varia bastante ao longo do prólogo.
