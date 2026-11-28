@@ -1,0 +1,26 @@
+# Saídas e dados locais de teste
+/dados-locais/
+/logs/
+/capturas/
+/cache/
+/caches/
+/saves/
+/target/
+*.local.*
+*.log
+*.dmp
+
+# Conteúdo do jogo e distribuições binárias
+*.exe
+*.dll
+*.rpf
+*.bk2
+*.xvd
+*.ttpf
+*.zip
+*.7z
+*.rar
+*.torrent
+
+.env
+.env.*
