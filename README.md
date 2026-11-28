@@ -24,6 +24,10 @@ O código do VIctory-NVIDIA está vinculado em [`upstream/VIctory-NVIDIA`](upstr
 
 O VIctory grava e reaproveita o cache local entre sessões. A [documentação de cache](docs/cache.md) explica como salvar uma cópia local e o que registrar nas próximas rodadas.
 
+## Desempenho na RTX 3060
+
+O [comparativo de desempenho](docs/desempenho.md) reúne os relatos do PortWatch, as medições na nossa máquina e a próxima hipótese a testar. O [medidor de logs](tools/Medir-Victory.ps1) extrai FPS renderizado, tempo de quadro e custos de preparação e cópia. O [protocolo](docs/metodologia.md#medir-o-log-do-victory) mostra como usá-lo.
+
 ## Prioridades
 
 1. Repetir o percurso até o primeiro trecho interativo e medir quanto tempo a sessão permanece estável.

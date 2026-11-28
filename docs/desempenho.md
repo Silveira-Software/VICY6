@@ -1,0 +1,26 @@
+# Desempenho e renderização na RTX 3060
+
+Cruzamento de 28 de novembro de 2026. O PortWatch VI cataloga projetos e relatos. A pontuação do tracker combina marcos de campanha, renderização, desempenho e estabilidade. Para comparar FPS, usamos a cena, o hardware, a versão do código e as opções descritas pelos autores. [PortWatch VI](https://github.com/4lwayz/portwatch-vi) · [Critérios do tracker](https://github.com/4lwayz/portwatch-vi/blob/main/EDITOR.md)
+
+## Resultados da comunidade
+
+- **#104, grosterr, RTX 3060 12 GB e Ryzen 7 5700X.** O relato inicial mediu cerca de 3 FPS nas primeiras salas com perfil Series X. O teste atualizado usou outro código, perfil Series S, DLSS Quality de 720p internos para 1080p e FSR 3 em 2×. Relatou cerca de **24 FPS renderizados e 46 exibidos** na cinemática, **16 e 31** no barco e **15 e 30** no trecho mais denso. O autor registrou falha de memória da GPU ao usar Series X na configuração nova. A mudança reúne várias otimizações, um perfil diferente e geração de quadros. [Relato inicial](https://github.com/4lwayz/portwatch-vi/issues/104) · [Teste atualizado](https://github.com/4lwayz/portwatch-vi/issues/104#issuecomment-7229751261) · [Commit testado](https://github.com/grosterr/VIctory-NVIDIA/commit/ec4794610fb31f160a18d353ab4201fd2a9b4b24)
+- **#236, Maykzera, RTX 3060 12 GB e Ryzen 5 5600X.** Com perfil Series S, metade da escala e o upscaler do título, relatou **14–17 FPS** no mundo aberto após aquecimento, com o personagem parado, e **3–4 FPS** em uma área de aproximadamente 8.000 desenhos por quadro. O ajuste conjunto para seis núcleos passou de 13 para 14 FPS e de 72 para 55 ms na preparação de comandos no A/B reportado. É a referência mais próxima da nossa CPU para investigar esse custo. [Medições do Maykzera](https://github.com/4lwayz/portwatch-vi/issues/236)
+- **#191, spatsariya, RTX 3060 12 GB e Ryzen 7 3700X.** Alcançou controle do personagem e a sequência do barco. Relatou **1–4 FPS em jogo** e **30 FPS no carregamento**, com falhas na pele e no rosto e uma queda reproduzível no capítulo 1. A recuperação de máscaras Wave64 foi integrada nessa ramificação. A próxima comparação precisa marcar a qualidade da imagem e onde a sessão parou, além dos tempos de quadro. [Relato do spatsariya](https://github.com/4lwayz/portwatch-vi/issues/191)
+- **#256, LGlong1, RX 6750 GRE 12 GB e Windows 10.** Com FSR 4.1.2 a 4K, relatou **16–19 FPS** com materiais pretos e **15 FPS** com a imagem correta após desligar `VICTORY_CARD_WINDOWS_LEAN`. O caso mostra como um perfil mais rápido pode ocultar uma regressão gráfica. A mudança foi verificada naquela ramificação e GPU AMD. [Relato do LGlong1](https://github.com/4lwayz/portwatch-vi/issues/256)
+
+Como referência adicional, o VIctory-Hydra relatou cerca de **60 FPS no menu** e **17–21 FPS em cenas 3D pesadas** na RTX 3060, com perfil Series S e saída em 720p. [Medições do VIctory-Hydra](https://github.com/ToLIManl/VIctory-Hydra/blob/ecbd78be7a59206da20f514339514dac78d65ba0/README.md)
+
+No vídeo do barco compartilhado por @GTAVI_mana, a correção indexada do autor atribui os **59–60 FPS** do contador à captura e lê **27,7–30 FPS** no log do renderizador. A versão desse vídeo era privada, o que impede repetir o teste com o mesmo código. [Publicação no X](https://x.com/GTAVI_mana/status/2126022553017676270)
+
+## O que o log local indica
+
+Usamos a [sessão do prólogo](testes/2026-11-28-rtx-3060.md) com perfil Series S, DLSS Performance e geração de quadros desativada. Entre 12:33:00 e 12:35:10 UTC, 24 janelas de log passaram o filtro de pelo menos 500 desenhos por quadro. A mediana foi **7,7 FPS renderizados** e **119,9 ms** de tempo de quadro. O P90 das médias por janela foi **210,5 ms**. A carga mediana foi de **10.941 desenhos por quadro**.
+
+A preparação teve mediana de **84,4 ms**, com **45,2 ms** na sua etapa de cópias. A cópia de retorno ficou em **14,6 ms**. O contador de pipelines em compilação ficou em zero nas 24 janelas. Isso justifica testar a preparação e o envio de comandos com cache já aquecido. A amostra mistura trechos da sessão e serve para priorizar hipóteses. Uma comparação de ganhos exige repetir o mesmo trecho.
+
+## Próximo A/B no VICY6
+
+Use o VIctory-NVIDIA `63b902f`, Series S, DLSS Performance, limite de 30 FPS, geração de quadros desligada, cache aquecido, `VICTORY_THIN=0`, `VICTORY_PIPELINE_WORKERS=2` e `VICTORY_JOIN_PARTS=1`. No perfil B, acrescente somente `--set VICTORY_ASYNC_SUBMIT=1` ao comando `victory.exe play`. O código usa uma thread dedicada para preparar e enviar comandos quando os pré-requisitos estão ativos. Confirme no log a mensagem `submissions are prepared and sent by a thread of ours`. [Implementação no commit testado](https://github.com/trustno1-coder/VIctory-NVIDIA/blob/63b902fe1720a5188ee79d94a88c8de0470f6349/crates/victory-gpu/src/queue/behind.rs#L750)
+
+Meça A, B e A novamente durante 60–90 segundos por rodada, a partir do mesmo ponto da campanha e com o mesmo movimento de câmera. Compare P90 de tempo de quadro, FPS renderizado, tempo de preparação e cópias, desenhos descartados sem pipeline e integridade da imagem. Marque à parte as transições entre cenas. O ganho do perfil assíncrono ainda precisa ser medido nesta máquina. [Protocolo e medidor](metodologia.md#medir-o-log-do-victory)
