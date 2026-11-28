@@ -17,6 +17,8 @@ O [histórico completo das 26 sessões](docs/testes/2026-11-28-falhas-e-metricas
 
 Os números acima são médias de janelas de log, filtradas por pelo menos 500 desenhos por quadro. FPS de menu, contador de quadros gerados e resultados de outros computadores não são FPS renderizados de gameplay nesta máquina.
 
+Na [comparação posterior com o Hydra](docs/testes/2026-11-28-hydra-cpu.md), seis rodadas mediram 3.075 intervalos de quadro. O perfil sem THIN e com buffers a partir de 64 KiB registrou **14,2–16,4 FPS renderizados de mediana e 10,65–10,89 de média**, sem geração de quadros. O controle com THIN também chegou a 14,19 de mediana após aquecimento: a diferença não comprova um ganho isolado e fixo de THIN. As transições ainda apresentam quedas fortes. [Dados das seis rodadas](docs/testes/dados/2026-11-28-hydra-cpu.json)
+
 ## Primeiro marco
 
 Em 28 de novembro de 2026, confirmamos a renderização do cenário e dos personagens em 3D durante o prólogo. O jogador chegou ao primeiro trecho interativo e confirmou que conseguiu movimentar o personagem. É um resultado inicial em uma máquina. As transições entre cenas ainda apresentam picos de tempo de quadro e o desempenho varia bastante ao longo do prólogo.
@@ -27,7 +29,7 @@ A primeira execução com cenário visível fechou por falta de memória virtual
 
 - **GPU:** NVIDIA GeForce RTX 3060 com 12 GB de VRAM
 - **CPU:** AMD Ryzen 5 5500
-- **RAM:** 32 GB
+- **RAM:** 32 GB; o SMBIOS lista um módulo DDR4-3200, hipótese relevante para investigar a largura de banda de memória
 - **Sistema:** Windows 11 Pro, build 26300
 - **Camada de compatibilidade:** VIctory-NVIDIA [v2026.11.28.01](https://github.com/trustno1-coder/VIctory-NVIDIA/releases/tag/v2026.11.28.01)
 
