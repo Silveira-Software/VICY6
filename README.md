@@ -4,6 +4,19 @@ O VICY6 é um projeto independente de pesquisa sobre a execução da versão Xbo
 
 > Cada avanço documentado. Cada conquista testada.
 
+## Estado atual — 28/11/2026
+
+**O 3D e o controle do personagem já foram observados, mas o desempenho e a estabilidade continuam insuficientes. Não validamos 30 FPS sustentados, nem com geração de quadros.** Há testes com tela preta, cinemática sem imagem, falhas de alocação e crash no carregamento.
+
+O [histórico completo das 26 sessões](docs/testes/2026-11-28-falhas-e-metricas.md) registra as tentativas, configurações conhecidas, erros, recuperações e limitações. Publicamos [métricas em JSON](docs/testes/dados/2026-11-28-resumo.json) e [1.040 janelas em CSV](docs/testes/dados/2026-11-28-janelas.csv), sem duplicar stderr e log interno da mesma sessão.
+
+- **Oficial aquecido:** 8,6 FPS de mediana em 70 janelas; a sala mais densa chegou a 3,5 FPS no painel.
+- **Grosterr e ScarlettPort:** telas pretas ou cinemática ausente durante a preparação dos pipelines; nenhum ganho local conclusivo.
+- **Acontese com BVH confirmado:** cena incompleta, 1,5 FPS de mediana em três janelas e até 1.625 pipelines em compilação; outra tentativa terminou por falta de memória.
+- **FSR 3 2×:** ativação confirmada em parte da execução, sem sustentar a meta. Quality: 6,0 FPS renderizados de mediana em cinco janelas; Performance: 2,5 em três. As cenas são diferentes e a amostra é curta.
+
+Os números acima são médias de janelas de log, filtradas por pelo menos 500 desenhos por quadro. FPS de menu, contador de quadros gerados e resultados de outros computadores não são FPS renderizados de gameplay nesta máquina.
+
 ## Primeiro marco
 
 Em 28 de novembro de 2026, confirmamos a renderização do cenário e dos personagens em 3D durante o prólogo. O jogador chegou ao primeiro trecho interativo e confirmou que conseguiu movimentar o personagem. É um resultado inicial em uma máquina. As transições entre cenas ainda apresentam picos de tempo de quadro e o desempenho varia bastante ao longo do prólogo.
@@ -24,9 +37,17 @@ O código do VIctory-NVIDIA está vinculado em [`upstream/VIctory-NVIDIA`](upstr
 
 O VIctory grava e reaproveita o cache local entre sessões. A [documentação de cache](docs/cache.md) explica como salvar uma cópia local e o que registrar nas próximas rodadas.
 
-## Desempenho na RTX 3060
+## Desempenho e ferramentas experimentais
 
-O [comparativo de desempenho](docs/desempenho.md) reúne os relatos do PortWatch, as medições na nossa máquina e a próxima hipótese a testar. O [medidor de logs](tools/Medir-Victory.ps1) extrai FPS renderizado, tempo de quadro e custos de preparação e cópia. O [protocolo](docs/metodologia.md#medir-o-log-do-victory) mostra como usá-lo.
+O [comparativo de desempenho](docs/desempenho.md) reúne as métricas locais e os limites das comparações. Os perfis abaixo automatizam configurações de teste; seus nomes não representam estabilidade, qualidade máxima ou ganho de FPS comprovados.
+
+Ferramentas disponíveis em [`tools/`](tools):
+
+- [`tools/Iniciar-PerfilMaxFps.ps1`](tools/Iniciar-PerfilMaxFps.ps1): inicializador parametrizado para solicitar RT experimental (`MaxRtxRayTracing`), FSR 3 (`MaxQualidadeFsr3`) ou execução sem FG (`Qualidade720p` / `MaxFpsRenderizado`), com seleção de opções conforme CPU/GPU. Confira os recursos efetivamente ativos no log.
+- [`tools/Compilar-VictoryZen3.ps1`](tools/Compilar-VictoryZen3.ps1): compilação nativa (`-C target-cpu=znver3`, `AVX2`/`BMI2`/`LZCNT`/`POPCNT` + LTO completo) e aquecimento de pipelines (`warm`).
+- [`tools/Medir-Victory.ps1`](tools/Medir-Victory.ps1): extrator de telemetria de logs (FPS P10/mediana/pico, preparação, cópias, refreshes, agrupamento, espera `THIN` e recusas de `card_steps`). Consulte o [protocolo](docs/metodologia.md#medir-o-log-do-victory).
+- [`tools/Backup-VictoryCache.ps1`](tools/Backup-VictoryCache.ps1): backup seguro de shaders e biblioteca de pipelines.
+- [`tools/Consolidar-Testes.py`](tools/Consolidar-Testes.py): reproduz a exportação das 26 sessões a partir dos logs locais, com hashes SHA-256, percentis e contadores de falha.
 
 ## Prioridades
 

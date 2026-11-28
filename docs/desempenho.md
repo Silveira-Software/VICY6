@@ -1,30 +1,72 @@
-# Desempenho e renderização na RTX 3060
+# Desempenho medido na RTX 3060
 
-Cruzamento de 28 de novembro de 2026. O PortWatch VI cataloga projetos e relatos. A pontuação do tracker combina marcos de campanha, renderização, desempenho e estabilidade. Para comparar FPS, usamos a cena, o hardware, a versão do código e as opções descritas pelos autores. [PortWatch VI](https://github.com/4lwayz/portwatch-vi) · [Critérios do tracker](https://github.com/4lwayz/portwatch-vi/blob/main/EDITOR.md)
+Atualizado em 28/11/2026. Ryzen 5 5500 (6C/12T), RTX 3060 12 GB, 32 GB de RAM, Windows 11 Pro build 26300 e driver NVIDIA 621.40. O runtime oficial de referência é o VIctory-NVIDIA `.01`, commit `63b902f`. O [histórico das falhas](testes/2026-11-28-falhas-e-metricas.md) identifica todas as sessões e seus erros.
 
-## Resultados da comunidade
+**Ainda não há 30 FPS sustentados validados nesta máquina.** A renderização 3D funciona em parte do percurso, com variações grandes de tempo de quadro. Nenhum dos ajustes abaixo demonstrou uma solução geral de estabilidade ou desempenho.
 
-- **#104, grosterr, RTX 3060 12 GB e Ryzen 7 5700X.** O relato inicial mediu cerca de 3 FPS nas primeiras salas com perfil Series X. O teste atualizado usou outro código, perfil Series S, DLSS Quality de 720p internos para 1080p e FSR 3 em 2×. Relatou cerca de **24 FPS renderizados e 46 exibidos** na cinemática, **16 e 31** no barco e **15 e 30** no trecho mais denso. O autor registrou falha de memória da GPU ao usar Series X na configuração nova. A mudança reúne várias otimizações, um perfil diferente e geração de quadros. [Relato inicial](https://github.com/4lwayz/portwatch-vi/issues/104) · [Teste atualizado](https://github.com/4lwayz/portwatch-vi/issues/104#issuecomment-7229751261) · [Commit testado](https://github.com/grosterr/VIctory-NVIDIA/commit/ec4794610fb31f160a18d353ab4201fd2a9b4b24)
-- **#236, Maykzera, RTX 3060 12 GB e Ryzen 5 5600X.** Com perfil Series S, metade da escala e o upscaler do título, relatou **14–17 FPS** no mundo aberto após aquecimento, com o personagem parado, e **3–4 FPS** em uma área de aproximadamente 8.000 desenhos por quadro. O ajuste conjunto para seis núcleos passou de 13 para 14 FPS e de 72 para 55 ms na preparação de comandos no A/B reportado. É a referência mais próxima da nossa CPU para investigar esse custo. [Medições do Maykzera](https://github.com/4lwayz/portwatch-vi/issues/236)
-- **#191, spatsariya, RTX 3060 12 GB e Ryzen 7 3700X.** Alcançou controle do personagem e a sequência do barco. Relatou **1–4 FPS em jogo** e **30 FPS no carregamento**, com falhas na pele e no rosto e uma queda reproduzível no capítulo 1. A recuperação de máscaras Wave64 foi integrada nessa ramificação. A próxima comparação precisa marcar a qualidade da imagem e onde a sessão parou, além dos tempos de quadro. [Relato do spatsariya](https://github.com/4lwayz/portwatch-vi/issues/191)
-- **#256, LGlong1, RX 6750 GRE 12 GB e Windows 10.** Com FSR 4.1.2 a 4K, relatou **16–19 FPS** com materiais pretos e **15 FPS** com a imagem correta após desligar `VICTORY_CARD_WINDOWS_LEAN`. O caso mostra como um perfil mais rápido pode ocultar uma regressão gráfica. A mudança foi verificada naquela ramificação e GPU AMD. [Relato do LGlong1](https://github.com/4lwayz/portwatch-vi/issues/256)
+## Como ler os números
 
-Como referência adicional, o VIctory-Hydra relatou cerca de **60 FPS no menu** e **17–21 FPS em cenas 3D pesadas** na RTX 3060, com perfil Series S e saída em 720p. [Medições do VIctory-Hydra](https://github.com/ToLIManl/VIctory-Hydra/blob/ecbd78be7a59206da20f514339514dac78d65ba0/README.md)
+Cada amostra é uma média periódica emitida pelo runtime. Os percentis são calculados pelo posto mais próximo, sem interpolação. **P95 das médias das janelas não é P95 por quadro nem 1% low.** A mediana usa o mesmo método, inclusive com quantidade par de amostras.
 
-No vídeo do barco compartilhado por @GTAVI_mana, a correção indexada do autor atribui os **59–60 FPS** do contador à captura e lê **27,7–30 FPS** no log do renderizador. A versão desse vídeo era privada, o que impede repetir o teste com o mesmo código. [Publicação no X](https://x.com/GTAVI_mana/status/2126022553017676270)
+O filtro é de **pelo menos 500 desenhos por quadro**. Ele remove boa parte das telas leves, mas não reconhece a cena nem assegura imagem completa. “Aquecido” significa somente zero pipelines em compilação naquela janela. O cache pode continuar incompleto e ainda haver desenhos descartados.
 
-## O que o log local indica
+As execuções percorreram momentos e cargas diferentes. Compare-as como histórico descritivo, sem atribuir causalidade ou percentual de ganho. FPS renderizado, FPS exibido, valor pontual do painel e resultado da comunidade têm fontes distintas.
 
-Usamos a [sessão do prólogo](testes/2026-11-28-rtx-3060.md) com perfil Series S, DLSS Performance e geração de quadros desativada. Entre 12:33:00 e 12:35:10 UTC, 24 janelas de log passaram o filtro de pelo menos 500 desenhos por quadro. A mediana foi **7,7 FPS renderizados** e **119,9 ms** de tempo de quadro. O P90 das médias por janela foi **210,5 ms**. A carga mediana foi de **10.941 desenhos por quadro**.
+## Referência e alterações de envio
 
-A preparação teve mediana de **84,4 ms**, com **45,2 ms** na sua etapa de cópias. A cópia de retorno ficou em **14,6 ms**. O contador de pipelines em compilação ficou em zero nas 24 janelas. Isso justifica testar a preparação e o envio de comandos com cache já aquecido. A amostra mistura trechos da sessão e serve para priorizar hipóteses. Uma comparação de ganhos exige repetir o mesmo trecho.
+- **T08 — referência após ampliar paginação:** 220 janelas; 164 aquecidas. Todas: **7,4 FPS** de mediana, pico **23,5**, quadro mediano **135,0 ms** e P95 **578,7 ms**. Somente aquecidas: **8,5 FPS**, quadro **117,9 ms**, P95 **284,6 ms**, preparação **84,2 ms**, cópias **31,0 ms**. A amostra completa inclui transições e preparação.
+- **T09 — envio assíncrono, THIN=0, JOIN_PARTS=1:** 22/22 aquecidas; **7,7 FPS**, pico **9,7**, quadro **124,7 ms**, P95 **206,3 ms**, preparação **81,2 ms**, cópias **32,7 ms**. O usuário observou desempenho semelhante à referência. O menor P95 desta amostra não comprova menor latência em uma comparação controlada.
+- **T10 — JOIN_PARTS=8, assíncrono, THIN=0:** 11/11 aquecidas; **6,8 FPS**, pico **8,9**, quadro **147,3 ms**, P95 **227,3 ms**, preparação **82,3 ms**, cópias **41,8 ms**. Não demonstrou ganho na rodada local.
+- **T13 — retomada oficial:** 70/70 aquecidas; **8,6 FPS**, pico **15,2**, quadro **114,5 ms**, P95 **231,9 ms**, preparação **82,9 ms**, cópias **29,5 ms**. Em um recorte de um minuto do prólogo, foram **9,4 FPS** de mediana e **10,8** de pico. Na sala densa, o painel marcou **3,5 FPS**. [Contexto e capturas](testes/2026-11-28-rtx-3060.md#queda-de-desempenho-na-sala-cheia)
+- **T24 — recuperação sem RT/FG:** 27 janelas, 25 aquecidas; **7,8 FPS**, pico **12,9**, quadro **127,8 ms**, P95 **308,4 ms**. Personagem e cenário voltaram a aparecer; não há comprovação de recuperação de todas as cinemáticas.
 
-## Teste com envio assíncrono
+## Rodadas que não entregaram o ganho esperado
 
-Use o VIctory-NVIDIA `63b902f`, Series S, DLSS Performance, limite de 30 FPS, geração de quadros desligada, cache aquecido, `VICTORY_THIN=0`, `VICTORY_PIPELINE_WORKERS=2` e `VICTORY_JOIN_PARTS=1`. No perfil B, acrescente somente `--set VICTORY_ASYNC_SUBMIT=1` ao comando `victory.exe play`. O código usa uma thread dedicada para preparar e enviar comandos quando os pré-requisitos estão ativos. Confirme no log a mensagem `submissions are prepared and sent by a thread of ours`. [Implementação no commit testado](https://github.com/trustno1-coder/VIctory-NVIDIA/blob/63b902fe1720a5188ee79d94a88c8de0470f6349/crates/victory-gpu/src/queue/behind.rs#L750)
+- **T11 — Grosterr `ec47946`:** 152 janelas, apenas seis aquecidas. Mediana geral **3,4 FPS**, pico **10,4**, P95 **386,3 ms**. Nas seis aquecidas, mediana **8,9 FPS**. Houve tela preta, seguida de retorno do 3D, ainda na faixa de 8–10 FPS. Até **1.292 pipelines** em compilação; não há ganho conclusivo sobre o oficial.
+- **T12 — ScarlettPort v0.5.7:** a cinemática não apareceu. Nenhuma janela alcançou 500 desenhos efetivamente contabilizados; houve muitos comandos descartados. No final: **1.356 pipelines** em compilação e **4.177 descartes sem pipeline** em uma janela. Traduzir 25.756 shaders não equivale a ter todos os pipelines preparados.
+- **T14 — THIN=1, JOIN_PARTS=8, PIPELINE_WAIT_MS=16:** 14 janelas, nenhuma aquecida; **6,9 FPS**, pico **9,5**, P95 **709,3 ms**, preparação **108,6 ms**, cópias **59,7 ms**. Tela preta relatada. Cache, prioridade, preset e outras opções também mudaram; não é um teste isolado de THIN.
+- **T15/T16 — DLSS Quality preset K:** medianas de **4,8 FPS** em 19 e 23 janelas aquecidas; P95 de **876,1 e 349,3 ms**. T15 pediu FG, mas os contadores registraram zero apresentações com ele ativo; T16 registrou ativação em parte da execução.
+- **T17 — tentativa curta com Quality/K:** nenhuma janela acima do filtro; não permite afirmar desempenho em gameplay.
+- **T18 — sessão longa com Quality/K:** 137 janelas, 130 aquecidas; **5,3 FPS**, pico **14,0**, P95 **368,3 ms**. O FG solicitado permaneceu desligado nos contadores registrados.
+- **T19 — sessão longa com Quality/default:** 304 janelas, 283 aquecidas; **6,8 FPS**, pico **13,1**, P95 **340,3 ms**. O FSR 3 teve apresentações ativas em parte da execução. A cena, a carga e outras condições diferem de T18; não foi medido um ganho isolado de preset nem uma economia garantida de tempo de GPU.
+- **T21 — Acontese v0.2.4, construtor BVH confirmado com 53 pipelines:** três janelas, nenhuma aquecida; **1,5 FPS**, faixa **1,2–2,7**, P95 **849,2 ms**, preparação **240,0 ms**, cópias **142,9 ms**. Cena incompleta e até **1.625 pipelines** em compilação. T20 teve crash `0xc0000005`; T23 terminou por falha de alocação de **1.048.576 bytes**. [Histórico da Acontese](testes/2026-11-28-falhas-e-metricas.md#acontese-e-recuperacao)
 
-Com o envio assíncrono confirmado no log, em dez janelas de aproximadamente cinco segundos de uma cinemática 3D foram observados **5,2–9,2 FPS**, com P90 de **162 ms** nas médias por janela. A preparação teve mediana de **78,9 ms** e zero janelas registraram pipelines em compilação. Em quatro janelas consecutivas com 592 execuções indiretas e cerca de 5.000 desenhos por quadro, o perfil assíncrono ficou em **5,2–8,5 FPS**. Duas janelas da referência com as mesmas 592 execuções indiretas e volume semelhante ficaram em **7,5–7,8 FPS**. Essas janelas aproximam a carga gráfica. Falta repetir a mesma cena a partir do mesmo ponto para medir o efeito isolado.
+## FSR 3: ativação não resolveu o FPS de base
 
-O log assíncrono registrou cerca de 29–30 submissões por quadro nessa sequência, com zero preparadas em conjunto. O próximo perfil mantém as opções do assíncrono e muda `VICTORY_JOIN_PARTS` de `1` para `8`. Confirme pelo contador `submissions were prepared together`, que aparece nas linhas de `VICTORY_ASYNC_SUBMIT`. O upstream mediu uma redução modesta de **0,6–3 ms por quadro** com agrupamento em seu próprio teste no dormitório. [Agrupamento no upstream](https://github.com/trustno1-coder/VIctory-NVIDIA/blob/63b902fe1720a5188ee79d94a88c8de0470f6349/crates/victory-gpu/src/host.rs#L3523)
+T25 e T26 usam o oficial `.01`, Series S, THIN=0, ASYNC_SUBMIT=1, JOIN_PARTS=1, dois workers de pipeline, PLACED_ORDER=1, BVH_BUILDER=0, preset DLSS `default` e limite solicitado de 30 FPS renderizados.
 
-Para comparar, mantenha a câmera e a rota fixas durante 60–90 segundos por rodada. Registre P90 de tempo de quadro, FPS renderizado, tempo de preparação e cópias, desenhos descartados sem pipeline e integridade da imagem. Marque à parte as transições entre cenas. [Protocolo e medidor](metodologia.md#medir-o-log-do-victory)
+- **T25 — Quality, 1280×720 → 1920×1080:** cinco janelas aquecidas; **6,0 FPS** de mediana, faixa **1,6–11,9**, quadro **166,7 ms**, P95 **626,4 ms**.
+- **T26 — Performance, 960×540 → 1920×1080:** três janelas aquecidas; **2,5 FPS** de mediana, faixa **2,3–8,1**, quadro **396,4 ms**, P95 **444,2 ms**.
+
+Ambas registraram apresentações com FSR 3 ligado e desligado. As amostras são curtas e de momentos diferentes: não demonstram que Performance seja intrinsecamente mais lento. Também **não há medição de FPS exibido sustentado**. Multiplicar FPS renderizado por dois não substitui medir a apresentação real e o ritmo dos quadros. A redução da resolução, sozinha, não alcançou a meta local.
+
+## O que os contadores permitem concluir
+
+A preparação de comandos e as cópias continuam relevantes mesmo em janelas sem compilação. Isso sustenta investigar CPU, tradução, sincronização e tráfego de dados; não identifica sozinho um único gargalo. `0,0 on the GPU` é o valor registrado pelo runtime e não prova GPU ociosa: depende da instrumentação e do modo de envio.
+
+O campo `and N indirect` do log conta **execuções indiretas descartadas**, conforme `list::take_indirect`, e não todas as execuções indiretas da cena. O contador `left out on purpose` identifica trabalho omitido deliberadamente, incluindo passes de RT sem construtor; não deve ser tratado inteiro como compilação pendente. [Implementação fixada](https://github.com/trustno1-coder/VIctory-NVIDIA/blob/63b902fe1720a5188ee79d94a88c8de0470f6349/crates/victory-gpu/src/list.rs#L2065)
+
+## Resultados externos e próximos testes
+
+Os relatos #104, #191, #236 e #256 do PortWatch e os benchmarks de ScarlettPort/Hydra orientam hipóteses. Eles não são resultados do Ryzen 5 5500 do VICY6. O [comparativo de alternativas](alternativas-renderizacao.md) preserva as fontes e versões, incluindo o Hydra `85e7e07`, preparado para avaliação local, ainda sem resultado local concluído neste levantamento.
+
+Referências externas consultadas nas rodadas anteriores:
+
+- **#104, Grosterr, RTX 3060 12 GB e Ryzen 7 5700X (8C/16T):** o relato atualizado com Series S, DLSS Quality e FSR 3 2× informou cerca de **24 FPS renderizados/46 exibidos** na cinemática, **16/31** no barco e **15/30** no trecho denso. O relato inicial em Series X tinha aproximadamente 3 FPS. [Relato e atualização](https://github.com/4lwayz/portwatch-vi/issues/104#issuecomment-7229751261)
+- **#236, Maykzera, RTX 3060 12 GB e Ryzen 5 5600X (6C/12T):** informou **14–17 FPS** no mundo aberto aquecido e **3–4 FPS** em área com aproximadamente 8.000 desenhos. O A/B citado no levantamento anterior reduziu a preparação de **72 para 55 ms** e passou de **13 para 14 FPS**. A mesma quantidade de núcleos não torna o 5600X equivalente ao 5500. [Medições do Maykzera](https://github.com/4lwayz/portwatch-vi/issues/236)
+- **#191:** registrou **1–4 FPS em jogo** e **30 FPS no carregamento**, reforçando a necessidade de identificar a cena. [Relato #191](https://github.com/4lwayz/portwatch-vi/issues/191)
+- **#256, LGlong1, RX 6750 GRE 12 GB:** informou **16–19 FPS** com materiais pretos e aproximadamente **15 FPS** com imagem íntegra após mudar uma otimização de memória. Desempenho com materiais ausentes não é referência de qualidade equivalente. [Relato #256](https://github.com/4lwayz/portwatch-vi/issues/256)
+
+São relatos da comunidade, em versões, cenas e condições próprias; não substituem reprodução local. [Tracker PortWatch](https://github.com/4lwayz/portwatch-vi)
+
+O próximo comparativo deve repetir o mesmo save, cena e movimento de câmera, com carga semelhante, cache identificado e uma opção alterada por vez. Registrar imagem completa, FPS renderizado, intervalos por quadro e memória comprometida antes de avaliar FG separadamente. Os scripts `Iniciar-PerfilMaxFps.ps1` e `Compilar-VictoryZen3.ps1` são ferramentas experimentais; não validam RT completo, ganho de CPU, preservação visual ou 30 FPS por existirem.
+
+## Dados e reprodução
+
+O [JSON](testes/dados/2026-11-28-resumo.json) contém as 26 fontes com SHA-256, horários, switches permitidos do cabeçalho, agregados completos e aquecidos, erros e contadores de BVH/FSR 3. O [CSV](testes/dados/2026-11-28-janelas.csv) contém as 1.040 janelas acima do filtro. Os hashes identificam os logs locais; os logs brutos, caminhos pessoais, saves, executáveis, shaders e chaves ficam fora do Git.
+
+```powershell
+python .\tools\Consolidar-Testes.py --raiz 'D:\Testes\VICY6-local' --saida '.\docs\testes\dados'
+```
+
+A raiz precisa conter as fontes relativas listadas no script. A exportação lê arquivos existentes e não inicia o jogo. [Protocolo e limitações](metodologia.md)

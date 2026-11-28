@@ -30,3 +30,7 @@ host-pipelines*.bin
 
 .env
 .env.*
+
+# Artefatos do exportador Python
+__pycache__/
+*.pyc
